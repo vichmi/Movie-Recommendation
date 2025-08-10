@@ -12,9 +12,10 @@ print("-- Select your movie -- ")
 for i in results:
     print(f'{df.iloc[i]['MovieId']}. {df.iloc[i]['Title']}')
 selection_index = int(input())
-selected_movie = df.iloc[results[selection_index - 1]]['MovieId']
-genres = df.loc[df['MovieId'] == selected_movie, 'Genres'].values[0]
-print(genres)
+selected_movie = df.iloc[selection_index]['MovieId']
+genres = df.loc[df['MovieId'] == selection_index, 'Genres'].values[0]
+# print(f'!! {df.loc[df['MovieId'] == selection_index, 'Title'].values[0]}')
+# print(genres)
 
 df_ratings = pd.read_csv('./ml-1m/ratings.dat', sep='::', header=None, engine='python', names=['UserId', 'MovieId', 'Rating', 'Timestamp'])
 results = df_ratings[df_ratings['MovieId']==selected_movie].sort_values(by='Rating', ascending=False)
@@ -44,4 +45,6 @@ top_movies = [movie_id for movie_id, rating in films_to_watch.items()]
 
 top_5 = sorted(films_to_watch.items(), key=lambda x: x[1], reverse=True)[:5]
 top_5_titles = [df.loc[df['MovieId'] == movie_id, 'Title'].values[0] for movie_id, rating in top_5]
+print('====================')
 print(top_5_titles)
+print('====================')
